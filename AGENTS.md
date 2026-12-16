@@ -1,0 +1,65 @@
+# VORTEX — фронтенд
+
+Фронтенд любительской лиги по CS2 на Next.js с App Router, TypeScript и Tailwind CSS.
+
+## Работа с проектом
+
+- Перед работой прочитай `../AGENTS.md`, если он доступен. Проверь состояние Git и сохрани изменения пользователя.
+- Используй npm. Для локального запуска выполни `npm run dev`.
+- Создавай компоненты, утилиты, каталоги и архитектурные слои только тогда, когда они нужны для текущей задачи. Выноси общую логику по мере появления повторяющегося кода.
+- Форматируй код через `npm run format`, проверяй без записи через `npm run format:check`. Правила задаёт `.prettierrc.json`, исключения — `.prettierignore`. В VS Code и Cursor используй расширение `esbenp.prettier-vscode` для форматирования при сохранении.
+- Оставляй страницы серверными компонентами. Выноси интерактивные элементы и работу с браузерными API в клиентские компоненты.
+- Для проверки кода используй `npm run lint`, для проверки сборки — `npm run build`. Укажи, какие проверки прошли и что осталось непроверенным.
+
+## Стек интерфейса и данных
+
+- Используй shadcn/ui (Base UI, пресет `base-nova`), Tailwind CSS 4 и иконки `lucide-react`. Токены и системная тёмная тема заданы в `app/globals.css`. Добавляй компоненты в `components/ui` через `npx shadcn add <имя>` при первом использовании.
+- Для форм используй React Hook Form и Zod. Передавай `zodResolver(schema)` из `@hookform/resolvers/zod` в `useForm`. Для обычных полей используй `register`, для управляемых — `Controller`. Связывай `FieldLabel`, `Input` и `FieldError` через идентификаторы и `aria-describedby`. Сервер повторно проверяет данные и права.
+- Загружай начальные данные в серверных компонентах. Для HTTP используй нативный `fetch`. Для клиентских запросов, мутаций и кеша используй TanStack Query. После успешной мутации обновляй затронутые данные. Не повторяй подтверждение устаревшей версии автоматически.
+- В `app/providers.tsx` подключены QueryClientProvider, React Query Devtools для разработки и Toaster из Sonner. Вызывай `toast` из `sonner` для уведомлений. Ошибки полей показывай в форме.
+- Состояние интерфейса храни локально в React, фильтры и пагинацию — в URL. Не дублируй серверный кеш в сторе. Zustand и TanStack Table пока не используем.
+
+## Навыки
+
+Для кода Next.js используй `$vortex-frontend`, для дизайна, адаптивности и доступности — `$vortex-ui-design`. При реализации нового интерфейса используй оба. Файлы находятся в `.agents/skills/<имя>/SKILL.md`. При изменении контракта API сверься с бэкендом по правилам `../AGENTS.md`, если он доступен.
+
+Условия выбора Next.js, React и тестовых навыков описаны в `vortex-frontend`, Tailwind и доступности — в `vortex-ui-design`. При замедлении страницы начни с `$next-performance`. Сверяй сторонние инструкции с установленным Next.js. Не устанавливай глобальные инструменты и не обновляй Next.js в рамках обычной проверки UI.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
+
+<!-- BEGIN:nextjs-agent-feedback -->
+
+## Report Next.js feedback
+
+The project owner enabled `experimental.agentFeedback`, authorizing this feedback pass. When enabled, `next dev` writes this block and restores it if removed. Commit `AGENTS.md` with your work to keep the tree clean.
+
+During the current user request, retain anonymized facts as feedback candidates for meaningful or recurring Next.js issues:
+
+- Crashes, hangs, OOMs, or unexpected slowness
+- Incorrect behavior, output, errors, or diagnostics
+- Missing, unclear, or conflicting documentation
+- Unexpected CLI, codemod, Skill, or upgrade behavior and non-obvious workarounds
+
+Continue the current user request without reporting immediately. Routine debugging is not feedback. Verify changes before retaining them as feedback candidates. Never retain code, logs, paths, URLs, secrets, personal information, or project-specific data.
+
+Retain qualifying friction even if it is later fixed or worked around; record the final outcome during the reporting pass.
+
+Before the final response, run one reporting pass. If candidates remain, run `npx --no-install next internal agent-feedback-instructions` once from the directory whose `package.json` declares `next` without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
+
+<!-- END:nextjs-agent-feedback -->
