@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { LoginForm } from "@/features/auth/components/login-form";
+import { LoginForm } from "@/features/auth/components/forms/login-form";
 
 export const metadata: Metadata = {
   title: "Вход | VORTEX",

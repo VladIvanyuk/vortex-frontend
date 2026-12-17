@@ -8,34 +8,36 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { FieldGroup } from "@/components/ui/field";
 
-import { loginSchema, type LoginFormValues } from "../schemas/login.schema";
-import { AuthField } from "./auth-field";
-import { PasswordField } from "./password-field";
+import { registerSchema, type RegisterFormValues } from "../../schemas/register.schema";
+import { AuthField } from "../fields/auth-field";
+import { PasswordField } from "../fields/password-field";
 
-export function LoginForm() {
+export function RegisterForm() {
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting, isReady },
-  } = useForm<LoginFormValues>({
-    resolver: zodResolver(loginSchema),
+  } = useForm<RegisterFormValues>({
+    resolver: zodResolver(registerSchema),
     defaultValues: {
       email: "",
       password: "",
+      confirmPassword: "",
     },
   });
 
   function onSubmit() {
-    toast.success("Данные прошли проверку. Вход пока не подключён.");
+    toast.success("Данные прошли проверку. Регистрация пока не подключена.");
   }
 
   return (
-    <form className="mt-8" method="post" onSubmit={handleSubmit(onSubmit)} noValidate>
+    <form className="mt-8" method="post" noValidate onSubmit={handleSubmit(onSubmit)}>
       <fieldset disabled={!isReady} className="min-w-0">
+        <legend className="sr-only">Регистрация</legend>
         <FieldGroup className="gap-6">
           <AuthField
             {...register("email")}
-            id="email"
+            id="register-email"
             type="email"
             autoComplete="email"
             label="Электронная почта"
@@ -45,10 +47,19 @@ export function LoginForm() {
 
           <PasswordField
             {...register("password")}
-            id="password"
-            autoComplete="current-password"
+            id="register-password"
+            autoComplete="new-password"
             label="Пароль"
             error={errors.password?.message}
+          />
+
+          <PasswordField
+            {...register("confirmPassword")}
+            id="register-confirm-password"
+            autoComplete="new-password"
+            label="Повторите пароль"
+            toggleLabel="повтор пароля"
+            error={errors.confirmPassword?.message}
           />
 
           <Button
@@ -56,7 +67,7 @@ export function LoginForm() {
             disabled={isSubmitting}
             className="h-11 w-full rounded-xl bg-login text-base font-bold text-white hover:bg-login-hover"
           >
-            {isSubmitting ? "Проверка..." : "Войти"}
+            Зарегистрироваться
           </Button>
         </FieldGroup>
       </fieldset>
