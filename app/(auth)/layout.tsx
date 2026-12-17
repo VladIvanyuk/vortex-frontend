@@ -1,14 +1,9 @@
 import { Crosshair, Headset, Trophy } from "lucide-react";
-import type { Metadata } from "next";
+import type { ReactNode } from "react";
 
-import { LoginForm } from "@/features/auth/components/login-form";
-import styles from "./page.module.css";
+import styles from "./layout.module.css";
 
-export const metadata: Metadata = {
-  title: "Вход | VORTEX",
-};
-
-export default function LoginPage() {
+export default function AuthLayout({ children }: { children: ReactNode }) {
   return (
     <main className="relative isolate grid min-h-dvh place-items-center overflow-hidden bg-background px-4 py-8 text-foreground">
       <video
@@ -41,7 +36,7 @@ export default function LoginPage() {
             <Trophy className="size-5 text-warning" />
           </div>
         </header>
-        <LoginForm />
+        {children}
       </section>
     </main>
   );

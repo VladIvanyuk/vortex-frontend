@@ -1,8 +1,7 @@
 "use client";
 
-import { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Eye, EyeOff, LockKeyhole, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
@@ -11,10 +10,9 @@ import { FieldGroup } from "@/components/ui/field";
 
 import { loginSchema, type LoginFormValues } from "../schemas/login.schema";
 import { AuthField } from "./auth-field";
+import { PasswordField } from "./password-field";
 
 export function LoginForm() {
-  const [showPassword, setShowPassword] = useState(false);
-
   const {
     register,
     handleSubmit,
@@ -45,26 +43,12 @@ export function LoginForm() {
             error={errors.email?.message}
           />
 
-          <AuthField
+          <PasswordField
             {...register("password")}
             id="password"
-            type={showPassword ? "text" : "password"}
             autoComplete="current-password"
             label="Пароль"
-            icon={LockKeyhole}
             error={errors.password?.message}
-            endAdornment={
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon"
-                aria-label={showPassword ? "Скрыть пароль" : "Показать пароль"}
-                onClick={() => setShowPassword((prev) => !prev)}
-                className="text-muted-foreground hover:text-link"
-              >
-                {showPassword ? <EyeOff /> : <Eye />}
-              </Button>
-            }
           />
 
           <Button
