@@ -60,7 +60,7 @@ export function LoginForm() {
                 size="icon"
                 aria-label={showPassword ? "Скрыть пароль" : "Показать пароль"}
                 onClick={() => setShowPassword((prev) => !prev)}
-                className="text-white/60 hover:bg-transparent hover:text-white"
+                className="text-muted-foreground hover:text-link"
               >
                 {showPassword ? <EyeOff /> : <Eye />}
               </Button>
@@ -70,7 +70,7 @@ export function LoginForm() {
           <Button
             type="submit"
             disabled={isSubmitting}
-            className="h-11 w-full rounded-xl bg-white font-semibold text-black hover:bg-white/90"
+            className="h-11 w-full rounded-xl bg-login text-base font-bold text-white hover:bg-login-hover"
           >
             {isSubmitting ? "Проверка..." : "Войти"}
           </Button>

@@ -34,7 +34,7 @@ export function AuthField({
       <div className="relative">
         <Icon
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-3 size-5 -translate-y-1/2 text-white/60"
+          className="pointer-events-none absolute top-1/2 left-3 size-5 -translate-y-1/2 text-muted-foreground"
         />
         <Input
           placeholder={label}
@@ -43,7 +43,7 @@ export function AuthField({
           aria-invalid={!!error}
           aria-describedby={error ? [describedBy, errorId].filter(Boolean).join(" ") : describedBy}
           className={cn(
-            "h-11 rounded-xl border-white/15 bg-white/5 pl-11 text-white placeholder:text-white/60 focus-visible:border-white/40 focus-visible:ring-white/10 dark:bg-white/5",
+            "h-11 rounded-xl bg-background pl-11 text-foreground focus-visible:ring-ring dark:bg-background dark:aria-invalid:border-destructive",
             endAdornment && "pr-11",
             className,
           )}
@@ -53,11 +53,7 @@ export function AuthField({
         )}
       </div>
 
-      {error && (
-        <FieldError id={errorId} className="text-red-300">
-          {error}
-        </FieldError>
-      )}
+      {error && <FieldError id={errorId}>{error}</FieldError>}
     </Field>
   );
 }

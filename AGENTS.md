@@ -25,7 +25,7 @@
 
 ## Стек интерфейса и данных
 
-- Используй shadcn/ui (Base UI, пресет `base-nova`), Tailwind CSS 4 и иконки `lucide-react`. Токены и системная тёмная тема заданы в `app/globals.css`. Добавляй компоненты в `components/ui` через `npx shadcn add <имя>` при первом использовании.
+- Используй shadcn/ui (Base UI, пресет `base-nova`), Tailwind CSS 4 и иконки `lucide-react`. Постоянная тёмная тема и токены заданы в `app/globals.css`, правила цветов — в [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md). Добавляй компоненты в `components/ui` через `npx shadcn add <имя>` при первом использовании.
 - Для форм используй React Hook Form и Zod. Передавай `zodResolver(schema)` из `@hookform/resolvers/zod` в `useForm`. Для обычных полей используй `register`, для управляемых — `Controller`. Связывай `FieldLabel`, `Input` и `FieldError` через идентификаторы и `aria-describedby`. Сервер повторно проверяет данные и права.
 - Загружай начальные данные в серверных компонентах. Для HTTP используй нативный `fetch`. Для клиентских запросов, мутаций и кеша используй TanStack Query. После успешной мутации обновляй затронутые данные. Не повторяй подтверждение устаревшей версии автоматически.
 - В `app/providers.tsx` подключены QueryClientProvider, React Query Devtools для разработки и Toaster из Sonner. Вызывай `toast` из `sonner` для уведомлений. Ошибки полей показывай в форме.
