@@ -2,6 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Mail } from "lucide-react";
+import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
@@ -43,13 +44,21 @@ export function LoginForm() {
             error={errors.email?.message}
           />
 
-          <PasswordField
-            {...register("password")}
-            id="password"
-            autoComplete="current-password"
-            label="Пароль"
-            error={errors.password?.message}
-          />
+          <div className="grid gap-2">
+            <PasswordField
+              {...register("password")}
+              id="password"
+              autoComplete="current-password"
+              label="Пароль"
+              error={errors.password?.message}
+            />
+            <Link
+              href="/forgot-password"
+              className="justify-self-end rounded-sm text-sm text-link underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+            >
+              Забыли пароль?
+            </Link>
+          </div>
 
           <Button
             type="submit"

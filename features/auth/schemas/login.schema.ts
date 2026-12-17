@@ -1,12 +1,9 @@
 import { z } from "zod";
 
-export const loginSchema = z.object({
-  email: z
-    .string()
-    .trim()
-    .min(1, "Введите электронную почту")
-    .pipe(z.email("Введите корректный адрес электронной почты")),
+import { emailSchema } from "./email.schema";
 
+export const loginSchema = z.object({
+  email: emailSchema,
   password: z.string().min(1, "Введите пароль"),
 });
 

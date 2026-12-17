@@ -1,12 +1,10 @@
 import { z } from "zod";
 
+import { emailSchema } from "./email.schema";
+
 export const registerSchema = z
   .object({
-    email: z
-      .string()
-      .trim()
-      .min(1, "Введите электронную почту")
-      .pipe(z.email("Введите корректный адрес электронной почты")),
+    email: emailSchema,
 
     password: z
       .string()
