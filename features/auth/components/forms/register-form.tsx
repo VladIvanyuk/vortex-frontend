@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Mail } from "lucide-react";
+import { Mail, User } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
@@ -27,7 +27,7 @@ export function RegisterForm() {
   });
 
   function onSubmit() {
-    toast.success("Данные прошли проверку. Регистрация пока не подключена.");
+    toast.success("Почта и пароли прошли проверку. Проверка никнейма и регистрация не подключены.");
   }
 
   return (
@@ -35,6 +35,18 @@ export function RegisterForm() {
       <fieldset disabled={!isReady} className="min-w-0">
         <legend className="sr-only">Регистрация</legend>
         <FieldGroup className="gap-6">
+          <AuthField
+            id="register-nickname"
+            name="nickname"
+            type="text"
+            autoComplete="nickname"
+            autoCapitalize="none"
+            spellCheck={false}
+            label="Никнейм"
+            icon={User}
+            required
+          />
+
           <AuthField
             {...register("email")}
             id="register-email"
