@@ -6,31 +6,31 @@ import { getRegistrationErrorField } from "../utils/get-registration-error-field
 test.each([
   { code: "EMAIL_ALREADY_EXISTS", field: "email" },
   { code: "NICKNAME_ALREADY_EXISTS", field: "nickname" },
-])("maps a registration conflict to $field independently of its text", ({ code, field }) => {
+])("Определяет поле $field по коду независимо от текста ошибки", ({ code, field }) => {
   const error = new ApiError("Значение занято", 409, code);
   expect(getRegistrationErrorField(error)).toBe(field);
 });
 
 test.each([
-  { scenario: "missing code", error: new ApiError("Никнейм уже занят", 409) },
+  { scenario: "код отсутствует", error: new ApiError("Никнейм уже занят", 409) },
   {
-    scenario: "unknown code",
+    scenario: "код неизвестен",
     error: new ApiError("Никнейм уже занят", 409, "OTHER"),
   },
   {
-    scenario: "wrong status",
+    scenario: "статус не соответствует коду",
     error: new ApiError("Никнейм уже занят", 400, "NICKNAME_ALREADY_EXISTS"),
   },
-  { scenario: "server failure", error: new ApiError("Ошибка сервера", 500) },
-  { scenario: "network failure", error: new ApiError("Нет ответа") },
-  { scenario: "ordinary error", error: new Error("Никнейм уже занят") },
+  { scenario: "сервер вернул ошибку", error: new ApiError("Ошибка сервера", 500) },
+  { scenario: "произошёл сбой сети", error: new ApiError("Нет ответа") },
+  { scenario: "получена обычная ошибка", error: new Error("Никнейм уже занят") },
   {
-    scenario: "non-API error with matching status and code",
+    scenario: "статус и код совпали у ошибки другого типа",
     error: Object.assign(new Error("Значение занято"), {
       status: 409,
       code: "EMAIL_ALREADY_EXISTS",
     }),
   },
-])("keeps a general error for $scenario", ({ error }) => {
+])("Не привязывает ошибку к полю, если $scenario", ({ error }) => {
   expect(getRegistrationErrorField(error)).toBeUndefined();
 });

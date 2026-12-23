@@ -12,17 +12,17 @@ function loadClient(baseURL?: string) {
     env.NEXT_PUBLIC_API_URL = baseURL;
   }
 
-  // The client reads its base URL once, at module initialization.
+  // Клиент считывает базовый адрес один раз при загрузке модуля.
   jest.replaceProperty(process, "env", env);
   jest.resetModules();
   return jest.requireActual<typeof import("../client")>("../client").apiClient;
 }
 
-test("alias and relative imports share the same Axios instance", () => {
+test("Импорт через псевдоним и относительный путь возвращает один экземпляр Axios", () => {
   expect(aliasClient).toBe(relativeClient);
 });
 
-test("apiClient keeps the API prefix with a trailing slash in the base URL", () => {
+test("Сохраняет префикс API при завершающем слеше в базовом адресе", () => {
   const client = loadClient("https://api.example.test/api/v1/");
 
   expect(client.getUri({ url: "/auth/register" })).toBe(
@@ -30,7 +30,7 @@ test("apiClient keeps the API prefix with a trailing slash in the base URL", () 
   );
 });
 
-test("apiClient blocks a request before transport when the API URL is missing", async () => {
+test("Блокирует отправку запроса без адреса API", async () => {
   const client = loadClient();
   const adapter = jest.fn<AxiosAdapter>();
 
@@ -39,7 +39,7 @@ test("apiClient blocks a request before transport when the API URL is missing", 
   expect(adapter).not.toHaveBeenCalled();
 });
 
-test("apiClient preserves cancellation without sending a request", async () => {
+test("Сохраняет признак отмены и не отправляет запрос", async () => {
   const client = loadClient("https://api.example.test/api/v1");
   const adapter = jest.fn<AxiosAdapter>();
   const signal = AbortSignal.abort();

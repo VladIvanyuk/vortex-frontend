@@ -8,13 +8,13 @@ const fields = {
   confirmPassword: " password ",
 };
 
-test("registration trims only outer nickname whitespace and preserves the other fields", () => {
+test("Удаляет пробелы по краям никнейма и сохраняет остальные поля", () => {
   const result = registerSchema.parse({ ...fields, nickname: "  Blue Fox  " });
 
   expect(result).toEqual({ ...fields, nickname: "Blue Fox" });
 });
 
-test.each(["", "   "])("registration rejects nickname %j", (nickname) => {
+test.each(["", "   "])("Отклоняет пустой никнейм %j", (nickname) => {
   const result = registerSchema.safeParse({ ...fields, nickname });
 
   expect(result.success).toBe(false);
@@ -24,7 +24,7 @@ test.each(["", "   "])("registration rejects nickname %j", (nickname) => {
   });
 });
 
-test("registration requires a nickname even when the field is omitted", () => {
+test("Требует никнейм, даже если поле отсутствует", () => {
   const result = registerSchema.safeParse(fields);
 
   expect(result.success).toBe(false);

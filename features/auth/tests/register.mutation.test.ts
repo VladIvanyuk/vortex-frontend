@@ -31,7 +31,7 @@ function setup(respond: () => Promise<Response>) {
   return { mutation, fetchMock };
 }
 
-test("registration sends all four fields as JSON and returns the created user", async () => {
+test("Отправляет четыре поля в JSON и возвращает созданного пользователя", async () => {
   const user = { id: 1, nickname: input.nickname, email: input.email };
   const { mutation, fetchMock } = setup(async () => Response.json(user, { status: 201 }));
   const values = registerSchema.parse({
@@ -58,7 +58,7 @@ test.each([
   { status: 409, code: "NICKNAME_ALREADY_EXISTS", message: "Никнейм уже занят" },
   { status: 400, code: undefined, message: "Пароли не совпадают" },
   { status: 400, code: undefined, message: ["Введите никнейм", "Введите пароль ещё раз"] },
-])("registration rejects HTTP $status with $message", async ({ status, code, message }) => {
+])("Возвращает ошибку «$message» при HTTP $status", async ({ status, code, message }) => {
   const error = status === 409 ? "Conflict" : "Bad Request";
   const { mutation, fetchMock } = setup(async () =>
     Response.json({ statusCode: status, code, message, error }, { status }),
@@ -75,7 +75,7 @@ test.each([
   expect(fetchMock).toHaveBeenCalledTimes(1);
 });
 
-test("registration fails without retrying on a network error", async () => {
+test("Не повторяет регистрацию при сетевой ошибке", async () => {
   const { mutation, fetchMock } = setup(async () => {
     throw new TypeError("Failed to fetch");
   });
@@ -98,7 +98,7 @@ test.each([
   { status: 400, body: null, expected: "Не удалось выполнить запрос." },
   { status: 409, body: { message: [] }, expected: "Не удалось выполнить запрос." },
   { status: 409, body: { code: 123, message: "Конфликт" }, expected: "Конфликт" },
-])("registration handles HTTP $status with body $body", async ({ status, body, expected }) => {
+])("Обрабатывает ответ HTTP $status с телом $body", async ({ status, body, expected }) => {
   const { mutation, fetchMock } = setup(async () => Response.json(body, { status }));
 
   await expect(mutation.mutate(input)).rejects.toMatchObject({
