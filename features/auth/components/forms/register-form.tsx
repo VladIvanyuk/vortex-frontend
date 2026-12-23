@@ -1,6 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useMutation } from "@tanstack/react-query";
 import { Mail, User } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
@@ -8,7 +9,9 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { FieldGroup } from "@/components/ui/field";
 
+import { registerMutationOptions } from "../../api/register.mutation";
 import { registerSchema, type RegisterFormValues } from "../../schemas/register.schema";
+import { getRegistrationErrorField } from "../../utils/get-registration-error-field";
 import { AuthField } from "../fields/auth-field";
 import { PasswordField } from "../fields/password-field";
 
@@ -16,18 +19,36 @@ export function RegisterForm() {
   const {
     register,
     handleSubmit,
+    setError,
     formState: { errors, isSubmitting, isReady },
   } = useForm<RegisterFormValues>({
     resolver: zodResolver(registerSchema),
     defaultValues: {
       email: "",
+      nickname: "",
       password: "",
       confirmPassword: "",
     },
   });
 
-  function onSubmit() {
-    toast.success("Почта и пароли прошли проверку. Проверка никнейма и регистрация не подключены.");
+  const mutation = useMutation({
+    ...registerMutationOptions,
+    onSuccess() {
+      toast.success("Регистрация прошла успешно!");
+    },
+    onError(error) {
+      const field = getRegistrationErrorField(error);
+      if (field) {
+        setError(field, { type: "server", message: error.message });
+        return;
+      }
+
+      toast.error(error.message);
+    },
+  });
+
+  function onSubmit(data: RegisterFormValues) {
+    mutation.mutate(data);
   }
 
   return (
@@ -36,15 +57,15 @@ export function RegisterForm() {
         <legend className="sr-only">Регистрация</legend>
         <FieldGroup className="gap-6">
           <AuthField
+            {...register("nickname")}
             id="register-nickname"
-            name="nickname"
             type="text"
             autoComplete="nickname"
             autoCapitalize="none"
             spellCheck={false}
             label="Никнейм"
             icon={User}
-            required
+            error={errors.nickname?.message}
           />
 
           <AuthField
@@ -76,10 +97,10 @@ export function RegisterForm() {
 
           <Button
             type="submit"
-            disabled={isSubmitting}
+            disabled={isSubmitting || mutation.isPending}
             className="h-11 w-full rounded-xl bg-login text-base font-bold text-white hover:bg-login-hover"
           >
-            Зарегистрироваться
+            {mutation.isPending ? "Регистрация" : "Зарегистрироваться"}
           </Button>
         </FieldGroup>
       </fieldset>

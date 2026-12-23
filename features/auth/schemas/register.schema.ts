@@ -1,10 +1,12 @@
 import { z } from "zod";
 
-import { emailSchema } from "./email.schema";
+import { emailSchema } from "@/features/auth/schemas/email.schema";
 
 export const registerSchema = z
   .object({
     email: emailSchema,
+
+    nickname: z.string().trim().min(1, "Введите никнейм"),
 
     password: z
       .string()

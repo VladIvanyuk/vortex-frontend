@@ -16,7 +16,8 @@ npm run dev
 - `npm run check` — форматирование, ESLint, тесты и сборка с проверкой типов.
 - `npm run lint` — проверка кода через ESLint.
 - `npm run format:check` — проверка форматирования без изменения файлов.
-- `npm test` — модульные тесты `*.test.mjs` из `test/` через встроенный раннер Node.js. Для запуска тестов с импортами TypeScript используйте Node.js 22.18.0 или новее.
+- `npm test` — Jest в окружении Node.js. Тесты `*.test.ts` и `*.test.tsx` находятся в локальной папке `tests/` каждого модуля. TypeScript обрабатывает `next/jest`, алиас `@/` задан в [jest.config.mjs](jest.config.mjs). Типы проверяются при сборке.
+- `npm test -- --runTestsByPath features/auth/tests/register.mutation.test.ts` — только тесты мутации регистрации. Запросы перехватываются без обращения к серверу.
 - `npm run format` — форматирование через Prettier.
 - `npm run build` — сборка приложения.
 
