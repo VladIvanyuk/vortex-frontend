@@ -1,19 +1,28 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useMutation } from "@tanstack/react-query";
 import { Mail } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useRef } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { FieldGroup } from "@/components/ui/field";
 
+import { loginMutationOptions } from "../../api/login.mutation";
 import { loginSchema, type LoginFormValues } from "../../schemas/login.schema";
+import { getLoginErrorMessage } from "../../utils/get-login-error-message";
 import { AuthField } from "../fields/auth-field";
 import { PasswordField } from "../fields/password-field";
 
 export function LoginForm() {
+  const router = useRouter();
+  const mutation = useMutation(loginMutationOptions);
+  const loginStarted = useRef(false);
+  const isLoggingIn = mutation.isPending || mutation.isSuccess;
   const {
     register,
     handleSubmit,
@@ -26,13 +35,29 @@ export function LoginForm() {
     },
   });
 
-  function onSubmit() {
-    toast.success("Данные прошли проверку. Вход пока не подключён.");
+  function onSubmit(data: LoginFormValues) {
+    if (loginStarted.current) return;
+
+    loginStarted.current = true;
+    mutation.mutate(data, {
+      onSuccess() {
+        router.replace("/");
+      },
+      onError(error) {
+        loginStarted.current = false;
+        toast.error(getLoginErrorMessage(error));
+      },
+    });
   }
 
   return (
-    <form className="mt-8" method="post" onSubmit={handleSubmit(onSubmit)} noValidate>
-      <fieldset disabled={!isReady} className="min-w-0">
+    <form
+      className="mt-8"
+      method="post"
+      onSubmit={(event) => handleSubmit(onSubmit)(event)}
+      noValidate
+    >
+      <fieldset disabled={!isReady || isLoggingIn} className="min-w-0">
         <FieldGroup className="gap-6">
           <AuthField
             {...register("email")}
@@ -62,10 +87,10 @@ export function LoginForm() {
 
           <Button
             type="submit"
-            disabled={isSubmitting}
+            disabled={isSubmitting || isLoggingIn}
             className="h-11 w-full rounded-xl bg-login text-base font-bold text-white hover:bg-login-hover"
           >
-            {isSubmitting ? "Проверка..." : "Войти"}
+            {isLoggingIn ? "Входим..." : "Войти"}
           </Button>
         </FieldGroup>
       </fieldset>
