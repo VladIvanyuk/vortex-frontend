@@ -22,6 +22,12 @@ test("Импорт через псевдоним и относительный �
   expect(aliasClient).toBe(relativeClient);
 });
 
+test("Формирует путь входа на текущем сайте через Nginx", () => {
+  const client = loadClient("/api/v1");
+
+  expect(client.getUri({ url: "/auth/login" })).toBe("/api/v1/auth/login");
+});
+
 test("Сохраняет префикс API при завершающем слеше в базовом адресе", () => {
   const client = loadClient("https://api.example.test/api/v1/");
 
