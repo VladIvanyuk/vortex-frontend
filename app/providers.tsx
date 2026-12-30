@@ -1,12 +1,17 @@
 "use client";
 
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Toaster } from "sonner";
 
+import { redirectToLogin, showSessionExpiryNotice } from "@/features/auth/utils/session-expiry";
+import { createQueryClient } from "@/lib/api/query-client";
+
 export function Providers({ children }: { children: ReactNode }) {
-  const [client] = useState(() => new QueryClient());
+  const [client] = useState(() => createQueryClient(redirectToLogin));
+
+  useEffect(showSessionExpiryNotice, []);
 
   return (
     <QueryClientProvider client={client}>
