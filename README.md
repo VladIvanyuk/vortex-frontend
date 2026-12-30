@@ -8,9 +8,12 @@
 
 ```dotenv
 NEXT_PUBLIC_API_URL=/api/v1
+API_INTERNAL_URL=http://localhost:3001/api/v1
 ```
 
-[Клиент Axios](lib/api/client.ts) добавляет к этому адресу пути вида `/auth/register`. Без адреса [проверка запроса](lib/api/interceptors/request.interceptor.ts) остановит отправку. Переменные `NEXT_PUBLIC_*` доступны браузеру. Не помещайте в них секреты. После изменения перезапустите сервер разработки, для готовой сборки потребуется пересборка.
+[Серверный клиент Next.js](lib/api/server.ts) обращается к NestJS напрямую через `API_INTERNAL_URL`. Оставьте эту переменную без префикса `NEXT_PUBLIC_`.
+
+В браузере [клиент Axios](lib/api/client.ts) добавляет к `NEXT_PUBLIC_API_URL` пути вида `/auth/register`. Без адреса [проверка запроса](lib/api/interceptors/request.interceptor.ts) остановит отправку. Переменные `NEXT_PUBLIC_*` доступны браузеру. Не помещайте в них секреты. После изменения перезапустите сервер разработки, для готовой сборки потребуется пересборка.
 
 При первом запуске используйте Node.js 22.18.0, как в CI, и npm. Для повторного запуска фронтенда используйте `npm run dev` при работающем Nginx.
 
